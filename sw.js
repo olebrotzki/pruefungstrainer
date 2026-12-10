@@ -1,6 +1,6 @@
 // Service Worker des Prüfungstrainers: alles einmal laden, danach ohne Netz.
 // Neue Version = neuer Hash: dann wird neu geladen und der alte Cache gelöscht.
-const CACHE = 'pt-dd24934f265f';
+const CACHE = 'pt-9e06c52c9c66';
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));

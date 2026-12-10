@@ -7411,7 +7411,7 @@ window.PT = window.PT || {};
     totalPoints: 40,
     note: 'Drei Tests zu den Meilensteinen, je 30 min: Multiple Choice, offene Fragen und kleine Aufgaben. Jeder Test fragt auch den Stoff der früheren Meilensteine ab: Test 2 also MS1 und MS2, Test 3 alles. Bis zum 16.12.2026 zählt Test 2, danach Test 3 (die Folie nennt „Feb 3“, gemeint ist vermutlich der 03.02.2027 – in MS Teams prüfen). Fragen frei formuliert nach den Folien WiSe 26/27, Methodenbegriffe englisch. Die Punkte im Trainer sind frei gewählt.',
     examIntro: 'Wie im Test: Multiple Choice, Zuordnen, Reihenfolgen und kleine Rechnungen (Gewichtung und Value Analysis aus MS2, RPN aus MS3). Zu den Blöcken des aktuellen Meilensteins kommen Wiederholungsblöcke aus den früheren, bevorzugt deine schwächsten. Je Themenblock etwa 10 Punkte, zusammen 30 Minuten. Rechnungen auf Papier, nur die Ergebnisse eintragen. Tipps gibt es erst bei der Auswertung.',
-    endspurt: 'Geh jeden Abend einen Block im Katalog durch: erst die Rezept-Karte lesen, dann 5 Fragen ohne Hilfe. Nimm dabei auch die Blöcke der früheren Meilensteine mit, denn der Test fragt sie wieder ab. Zwei Tage vor dem Test einen ganzen Probetest unter Zeitdruck schreiben und die falschen Fragen am nächsten Tag wiederholen.',
+    endspurt: 'Anders als in Num. Mathe rechnest du hier kaum: Es geht ums Zuordnen und Begründen, also lies bei jeder falschen Antwort die Begründung. Geh jeden Abend einen Block im Katalog durch: erst die Rezept-Karte lesen, dann 5 Fragen ohne Hilfe. Nimm dabei auch die Blöcke der früheren Meilensteine mit, denn der Test fragt sie wieder ab. Zwei Tage vor dem Test einen ganzen Probetest unter Zeitdruck schreiben und die falschen Fragen am nächsten Tag wiederholen.',
     freqText: (f) => (f >= 0.5 ? 'Kernthema der Folien' : f >= 0.3 ? 'wichtiges Thema' : 'Ergänzung'),
     blocks: {
       A: { name: 'Produkt und Entwicklungsprozess', kap: 'MS1 · MPE 1 Teil 1–2', test: 1 },
@@ -7442,7 +7442,7 @@ window.PT = window.PT || {};
       A: [[F('produkt'), F('produkt'), Z('produkt'), K('produkt')], [F('produkt'), Z('produkt'), F('produkt'), K('produkt')], [F('produkt'), F('produkt'), F('produkt'), Z('produkt')]],
       B: [[F('markt'), F('markt'), Z('markt'), K('markt')], [F('markt'), Z('markt'), F('markt'), Z('markt')], [F('markt'), F('markt'), F('markt'), Z('markt')]],
       C: [[F('anforderung'), R('sophist'), Z('anforderung')], [F('anforderung'), Z('anforderung'), K('anforderung')], [F('anforderung'), R('sophist'), K('anforderung')], [F('anforderung'), F('anforderung'), Z('anforderung'), K('anforderung')]],
-      D: [[F('funktion'), F('funktion'), Z('funktion'), K('funktion')], [F('funktion'), Z('funktion'), F('funktion'), K('funktion')], [F('funktion'), F('funktion'), F('funktion'), Z('funktion')]],
+      D: [[F('funktion'), Z('blackbox'), Z('funktion'), K('funktion')], [F('funktion'), Z('activity'), F('funktion'), Z('blackbox')], [F('funktion'), F('funktion'), Z('funktion'), Z('activity')], [F('funktion'), Z('blackbox'), K('funktion'), Z('activity')]],
       E: [[F('loesung'), F('loesung'), Z('loesung'), K('loesung')], [F('loesung'), Z('loesung'), R('morph')], [F('loesung'), F('loesung'), K('loesung'), R('morph')]],
       F: [[F('bewertung'), R('paarvergleich'), Z('bewertung')], [F('bewertung'), R('nutzwert'), K('bewertung')], [F('bewertung'), R('freihand'), Z('bewertung')], [F('bewertung'), R('rangfolge'), R('strukturiert')], [F('bewertung'), R('enhanced'), Z('bewertung')]],
       G: [[F('design'), F('design'), Z('design'), K('design')], [F('design'), Z('design'), F('design'), Z('design')], [F('design'), F('design'), F('design'), K('design')]],
@@ -8009,49 +8009,61 @@ window.PT = window.PT || {};
       { q: 'Warum formuliert man eine neutralisierte Problemstellung (neutralized problem statement)?',
         keys: ['Kernzweck (key feature or purpose) des Produkts herausarbeiten', 'keine technische Lösung vorwegnehmen', 'Lösungsraum (bandwidth of solutions) offen halten', 'positiv, aktiv und neutral formuliert'],
         a: 'Damit die Bandbreite möglicher Lösungen nicht schon am Anfang eingeschränkt wird',
-        w: [['Damit die Requirements List kürzer wird', 'Kürzer wird sie beim Schritt Reduce nebenbei; das Ziel ist, keine Lösung vorwegzunehmen.'], ['Damit der Kunde die Lösung schneller versteht', 'Die Problemstellung richtet sich an das Entwicklungsteam.'], ['Damit man sofort mit der Konstruktion beginnen kann', 'Im Gegenteil: erst abstrahieren, dann Lösungen suchen.']] },
-      { q: 'Was passiert beim Schritt „Reduce“ der neutralisierten Problemstellung?',
-        a: 'Wünsche werden aus der Requirements List gestrichen („Make it work before you make it nice“)',
-        w: [['Zahlen werden in qualitative Aussagen zurückübersetzt', 'Das ist Qualify.'], ['Aussagen werden mit Eigenschaften ergänzt und zu einer neuen Aussage verbunden', 'Das ist Generalize.'], ['Die Aussage wird positiv, aktiv und neutral formuliert', 'Das ist der letzte Schritt, Neutralize.']] },
-      { q: 'Was passiert beim Schritt „Qualify“?',
-        a: 'Zahlen werden in qualitative Aussagen zurückübersetzt; aus harten Grenzen werden relative Bereiche',
-        w: [['Wünsche werden gestrichen', 'Das ist Reduce.'], ['Man konzentriert sich auf die Anforderungen der Kernfunktionen', 'Das ist Concentrate.'], ['Konzentrierte und qualifizierte Aspekte werden zu einer neuen Aussage verbunden', 'Das ist Generalize.']] },
-      { q: 'Was passiert beim Schritt „Generalize“?',
-        a: 'Aussagen werden mit Eigenschaften ergänzt und konzentrierte und qualifizierte Aspekte zu einer neuen Aussage verbunden',
-        w: [['Wünsche werden gestrichen', 'Das ist Reduce.'], ['Zahlen werden in qualitative Aussagen zurückübersetzt', 'Das ist Qualify.'], ['Die Aussage wird positiv und aktiv formuliert', 'Das ist Neutralize.']] },
+        w: [['Damit die Requirements List kürzer wird und nur noch die wichtigsten Anforderungen enthält', 'Wünsche fallen beim Schritt Reduce nebenbei weg, die Requirements List bleibt aber bestehen. Das Ziel ist, keine Lösung vorwegzunehmen.'], ['Damit der Kunde die Aufgabe in einem Satz versteht und ihr schneller zustimmt', 'Die Problemstellung richtet sich an das Entwicklungsteam, nicht an den Kunden.'], ['Damit man ohne lange Vorarbeit sofort mit der Konstruktion beginnen kann', 'Im Gegenteil: erst abstrahieren, dann Lösungen suchen.']] },
+      // Die Bedeutung der fünf Schritte üben „Zuordnen“ und „Reihenfolgen“; hier wird das Neutralisieren angewendet.
+      { q: 'Aufgabe: „Entwickle einen Regenschirm, der bei starkem Wind nicht umklappt.“ Welche Formulierung ist eine gute neutralisierte Problemstellung?',
+        a: 'Entwickle eine tragbare Vorrichtung, die eine Person auch bei starkem Wind trocken hält',
+        w: [['Entwickle ein Produkt, das Regen abhält, auch bei starkem Wind', 'Zu allgemein: Auch eine Bushaltestelle passt, und es fehlt, wer trocken bleiben soll. Der Kern geht verloren (Ensure Consistency).'], ['Entwickle einen Regenschirm mit verstärkten Streben, der auch bei Sturm nicht umklappt', 'Nennt schon die Lösung (Schirm, Streben).'], ['Entwickle einen Schirm, der bis Windstärke 8 nicht umklappt und trotzdem leicht bleibt', 'Nennt eine Lösung, sagt nur, was nicht passieren soll, und enthält noch eine harte Zahl.']],
+        erk: 'Gut neutralisiert: Der Zweck steht als Zielzustand da (eine Person bleibt trocken), keine Bauart ist festgelegt, und trotzdem passen nur Lösungen, die den Auftrag erfüllen. Eine Bushaltestelle ist nicht tragbar und fällt heraus.' },
+      { q: 'Aufgabe: „Entwickle ein Fahrradschloss, das sich nicht mit einem Bolzenschneider knacken lässt.“ Welche Formulierung ist eine gute neutralisierte Problemstellung?',
+        a: 'Entwickle eine Vorrichtung, die sicherstellt, dass nur Berechtigte ein abgestelltes Fahrrad mitnehmen können',
+        w: [['Entwickle ein Bügelschloss aus gehärtetem Stahl, das sich auch mit einem Bolzenschneider nicht durchtrennen lässt', 'Nennt Bauart und Werkstoff, also schon eine Lösung, und sagt nur, was nicht passieren soll.'], ['Entwickle eine Lösung, die rund ums Fahrrad für mehr Sicherheit im Straßenverkehr sorgt', 'Zu allgemein: Auch Helm oder Ampel passen, der Kern (abgestelltes Fahrrad sichern) ist verloren.'], ['Entwickle ein Schloss, das sich mit keinem Werkzeug knacken lässt, auch nicht mit roher Gewalt', 'Nennt die Lösung (Schloss) und sagt nur, was nicht passieren soll, statt den Zielzustand zu nennen.']],
+        erk: 'Zweck statt Lösung: nicht „Schloss“, sondern „sicherstellen, dass nur die berechtigte Person das Fahrrad mitnimmt“. Jetzt passen auch Lösungen ohne klassisches Schloss, zum Beispiel ein Fahrradparkhaus mit Zugangskarte.' },
+      { q: 'Rasenmäher-Beispiel aus MPE 2: Welche Aussage ist das Ergebnis des letzten Schritts (Neutralize)?',
+        a: 'Sicherstellen, dass der Rasen eine vorgegebene Höhe hat',
+        w: [['Das Gerät soll das Gras auf eine Höhe zwischen etwa 3 und 15 cm kürzen', 'Das ist Generalize: noch „Gerät“ und „kürzen“, also eine Lösungsrichtung.'], ['Das Gerät soll den Rasen mähen, die Farbe ist egal', 'Das ist Reduce: Nur der Wunsch (Farbe) ist gestrichen.'], ['Das Gras soll kürzer sein als vorher, aber nicht null', 'Das ist Qualify: Die Zahl ist in eine qualitative Aussage übersetzt.'], ['Das Gerät soll Gras kürzen, sonst nichts', 'Das ist Concentrate: nur noch die Kernfunktion.']],
+        erk: 'Am Ende stehen weder „mähen“ noch „Gerät“, sondern der Zielzustand: Der Rasen hat eine vorgegebene Höhe. So sind auch Lösungen ohne Messer denkbar.' },
       { q: 'Welche Formulierung ist eine neutralisierte Problemstellung zur Aufgabe „Entwickle einen Schraubdeckel für eine Flasche“?',
         a: 'Entwickle eine wiederverschließbare Vorrichtung, die den Inhalt der Flasche dicht einschließt',
-        w: [['Entwickle einen Schraubdeckel mit feinerem Gewinde', 'Das nennt schon die Lösung (Schraubdeckel).'], ['Entwickle einen Schraubdeckel aus Aluminium', 'Lösung und Werkstoff sind festgelegt.'], ['Entwickle einen Deckel, der nicht ausläuft', 'Negativ formuliert und schon auf einen Deckel festgelegt.']] },
+        w: [['Entwickle einen Schraubdeckel mit feinerem Gewinde, der sich oft öffnen und wieder schließen lässt', 'Das nennt schon die Lösung (Schraubdeckel, Gewinde).'], ['Entwickle einen Schraubdeckel aus Aluminium, der die Flasche auch nach dem Öffnen dicht hält', 'Lösung und Werkstoff sind festgelegt.'], ['Entwickle einen Deckel, bei dem auch nach vielen Öffnungen nichts aus der Flasche ausläuft', 'Negativ formuliert (was nicht passieren soll) und schon auf einen Deckel festgelegt.']] },
       { q: 'Was zeigt eine Black Box?',
         keys: ['die Zielfunktion (Funktionsname)', 'die Systemgrenze', 'Inputs und Outputs als Energie, Material, Information', 'Control und Mechanism', 'unabhängig von der physischen Realisierung'],
-        a: 'Die Zielfunktion des Systems mit Inputs und Outputs, unabhängig von der physischen Lösung',
-        w: [['Den inneren Aufbau mit allen Bauteilen', 'Genau den lässt die Black Box offen.'], ['Die Reihenfolge der Montageschritte', 'Das ist ein Fertigungsablauf, keine Funktionsbeschreibung.'], ['Die Kosten der Lösung', 'Kosten kommen erst bei der Bewertung.']] },
+        a: 'Die Zielfunktion mit Inputs und Outputs, unabhängig von der physischen Lösung',
+        w: [['Den inneren Aufbau des Systems mit allen Bauteilen und ihren Verbindungen', 'Genau den lässt die Black Box offen.'], ['Den Ablauf der Teilfunktionen im Inneren, Schritt für Schritt vom Start bis zum Ende', 'Das zeigen Function Net oder Activity Diagram. Die Black Box zeigt nur die Gesamtfunktion von außen.'], ['Die Kosten und das Gewicht der Lösung, damit man Varianten vergleichen kann', 'Kosten und Gewicht kommen erst bei der Bewertung.']] },
       { q: 'Welche drei Flussarten gehen in eine Black Box hinein und kommen heraus?',
         a: 'Energie, Material, Information',
-        w: [['Kraft, Weg, Zeit', 'Das sind physikalische Größen, keine Flussarten.'], ['Kosten, Termine, Qualität', 'Das sind Projektziele.'], ['Input, Control, Mechanism', 'Control und Mechanism kommen hinzu; die drei Flussarten sind Energie, Material, Information.']] },
+        w: [['Kraft, Drehmoment, Geschwindigkeit', 'Das sind physikalische Größen, keine Flussarten.'], ['Kosten, Termine, Qualität', 'Das sind Projektziele.'], ['Input, Control, Mechanism', 'Control und Mechanism kommen hinzu; die drei Flussarten sind Energie, Material, Information.']] },
+      { q: 'Wie unterscheidest du an einer Black Box Input, Control und Mechanism?', mcq: 'Was unterscheidet Control von Mechanism?',
+        keys: ['Input wird verändert oder verbraucht (Energie, Material, Information)', 'Control sagt, ob, wann, wie oder wie viel die Funktion arbeitet, und wird nicht verbraucht (Vorgaben, Regeln, Startbefehl)', 'Mechanism ist das Mittel von außen, mit dem die Funktion ausgeführt wird (Person, Einrichtung, Werkzeug); es bleibt unverändert', 'Bauteile des Produkts stehen im Kasten, nicht als Pfeil'],
+        a: 'Control legt fest, ob, wann und wie die Funktion arbeitet; Mechanism ist das Mittel von außen, mit dem sie ausgeführt wird',
+        w: [['Mechanism ist alles, ohne das die Funktion nicht ausgeführt wird; Control sind nur die Grenzwerte, an die sie sich hält', '„Ohne das geht es nicht“ gilt für jeden Pfeil, auch für Input und Control, und trennt die Fächer nicht. Control ist auch mehr als Grenzwerte, zum Beispiel ein Startbefehl.'], ['Control ist der Energiefluss, der die Funktion antreibt; Mechanism ist das Signal, mit dem jemand sie startet', 'Verbrauchte Energie ist Input, und ein Startsignal ist Control. Mechanism ist das Mittel von außen, mit dem die Funktion ausgeführt wird.'], ['Control kommt immer vom Nutzer; Mechanism sind die Bauteile im Inneren des Produkts, etwa Motor, Seil und Taster', 'Bauteile stehen im Kasten, Mechanism kommt von außerhalb der Systemgrenze. Control kann auch eine Vorgabe oder Regel sein, nicht nur ein Befehl des Nutzers.']],
+        erk: 'Prüffragen der Reihe nach: Gehört es zum Produkt? Dann steht es im Kasten. Wird es verändert oder verbraucht? Input. Sagt es, ob, wann oder wie? Control. Arbeitet es mit und bleibt unverändert? Mechanism. Die Folie zeigt nur die Pfeile; die Bedeutung stammt aus IDEF0.' },
       { q: 'Was ist eine Functional Architecture?',
         keys: ['neutralisierte, strukturierte Darstellung der Funktionen', 'unabhängig von der physischen Realisierung', 'hierarchisch: Top Level bis Elementarfunktion (von abstrakt nach konkret)', 'dokumentiert als Function List, Function Hierarchy, Function Net oder Activity Diagram'],
-        a: 'Eine neutralisierte, strukturierte Darstellung der Funktionen, die das Produkt erfüllen soll, unabhängig von der Realisierung',
-        w: [['Die Anordnung der Bauteile im Bauraum', 'Das ist das geometrische Layout.'], ['Die Liste aller Kaufteile', 'Das ist eine Stückliste.'], ['Die physische Aufteilung in Module', 'Das ist die Product Architecture.']] },
-      { q: 'Wofür eignet sich eine flow-oriented Functional Architecture?',
-        a: 'Für Systeme, die etwas herstellen oder umwandeln: Sie zeigt den Fluss von Material, Energie und Information',
-        w: [['Für Produkte mit sehr vielen geplanten Features', 'Das ist user-oriented.'], ['Für ganz neue, kreative Lösungen mit nützlichen und schädlichen Funktionen', 'Das ist relation-oriented.'], ['Nur für reine Software', 'Die Folie bezieht sich auf technische Produkte allgemein.']] },
-      { q: 'Welche Art Functional Architecture gilt als beste Wahl für kreative Neulösungen?',
-        a: 'Relation-oriented',
-        w: [['Flow-oriented', 'Stellt den Fluss in den Vordergrund, für umwandelnde Systeme.'], ['User-oriented', 'Stellt die Nutzung in den Vordergrund, wenn viele Features geplant sind.'], ['Hierarchy-oriented', 'Diese Art gibt es auf den Folien nicht.']] },
+        a: 'Eine neutralisierte, strukturierte Darstellung der Funktionen des Produkts, unabhängig von der Realisierung',
+        w: [['Eine strukturierte Darstellung der Bauteile des Produkts, geordnet nach ihrer Lage im Bauraum', 'Das ist das geometrische Layout; die Functional Architecture enthält keine Bauteile.'], ['Eine vollständige Liste aller Kauf- und Eigenfertigungsteile mit Stückzahl, gegliedert nach Baugruppen', 'Das ist eine Stückliste.'], ['Die physische Aufteilung des Produkts in Module, die jeweils eine oder mehrere Funktionen umsetzen', 'Das ist die Product Architecture.']] },
+      // Die drei Architekturtypen übt „Zuordnen“.
+      { q: 'Was zeichnet main functions laut Leitfaden für die Functional Architecture aus?',
+        keys: ['treiben typischerweise die technische Lösung (typically driving the technical solution)', 'decken die Kernanforderungen ab (address key requirements)', 'auf sie konzentriert man sich zuerst (Concentrate)', 'secondary und auxiliary functions kommen erst danach dazu (Top-Down)'],
+        a: 'Sie treiben typischerweise die technische Lösung und decken die Kernanforderungen ab',
+        w: [['Es sind alle Funktionen, ohne die das Produkt nicht funktioniert, egal wie direkt sie zum Ziel führen', '„Nötig“ trennt nicht: Auch auxiliary functions sind nötig, zum Beispiel „Energie bereitstellen“.'], ['Sie werden zum Schluss ergänzt, wenn die Struktur der übrigen Funktionen schon steht', 'Das gilt für secondary und auxiliary functions.'], ['Es sind die Funktionen, die der Nutzer selbst auslöst und am Produkt bedient', 'Das wäre eine user-oriented Sicht, keine Definition von main functions.']],
+        erk: 'Die Folie definiert nur main functions: Sie treiben die technische Lösung und decken die Kernanforderungen ab. Zum Einordnen hilft die Wozu-Frage (eigene Lesart nach Pahl/Beitz): Führt sie direkt zur Black Box, ist es eine main function, über einen Zwischenschritt eine auxiliary function, gar nicht eine secondary function.' },
       { q: 'Wie erstellt man eine Functional Architecture nach dem Leitfaden der Folie?',
-        keys: ['so einfach wie möglich halten (Simplify)', 'auf Hauptfunktionen konzentrieren (Concentrate)', 'top-down erstellen: Top-Level-Funktionen, detaillieren, dann Neben- und Hilfsfunktionen', 'bottom-up gegenprüfen: Inputs und Outputs konsistent, keine Redundanz, keine Reste'],
+        keys: ['so einfach wie möglich halten (Simplify)', 'auf main functions konzentrieren (Concentrate)', 'top-down erstellen: Top-Level-Funktionen, detaillieren, dann secondary und auxiliary functions', 'bottom-up gegenprüfen: Inputs und Outputs konsistent, keine Redundanz, keine Reste'],
         a: 'Top-down erstellen und bottom-up gegenprüfen',
         w: [['Bottom-up erstellen und top-down gegenprüfen', 'Umgekehrt: erst top-down aufbauen, dann bottom-up prüfen.'], ['Nur top-down, eine Prüfung ist nicht nötig', 'Die Folie verlangt den Bottom-up-Check.'], ['Mit den Bauteilen beginnen und daraus Funktionen ableiten', 'Das wäre die Analyse eines fertigen Produkts.']] },
       { q: 'Womit wird eine Functional Architecture formal dokumentiert?',
         a: 'Mit dem SysML Activity Diagram',
         w: [['Mit dem Use-Case-Diagramm', 'Das beschreibt Nutzer und Anwendungsfälle (MS1).'], ['Mit der Stückliste', 'Die gehört zur physischen Architektur.'], ['Mit dem Morphologischen Kasten', 'Der kombiniert Lösungen; er dokumentiert keine Funktionen.']] },
-      { q: 'Was bedeutet ein Decision/MergeNode im Activity Diagram?',
-        a: 'Eine Verzweigung: Je nach Bedingung (Guard in eckigen Klammern) geht der Ablauf auf einem anderen Weg weiter',
-        w: [['Das Ende der gesamten Aktivität', 'Das ist der EndNode.'], ['Ein Objekt, das zwischen Aktionen fließt', 'Das ist ein Object.'], ['Eine Aktion, die auf ein Zeitereignis wartet', 'Das ist AcceptTimeEvent.']] },
-      { q: 'Was ist ein Functional Shortfall bei der Prüfung einer Functional Architecture?',
-        a: 'Es fehlt eine Funktion, die für den gewünschten Output nötig ist',
-        w: [['Zwei Funktionen tun dasselbe', 'Das ist Functional Overlap.'], ['Einer Funktion fehlt ein Input, Control oder Mechanism', 'Das ist Input Shortfall.'], ['Einer Funktion fehlt der Output', 'Das ist Output Shortfall.']] },
+      // Die Symbole des Activity Diagrams übt „Activity Diagram“, die Fehlerarten an Beispielen „Zuordnen“.
+      { q: 'In einer Function Hierarchy (SysML) führt eine Linie von einer Funktion zu einem «Domain block». Was bedeutet das?',
+        a: 'Die Funktion arbeitet mit diesem Objekt (Daten oder Material); ein Objekt darf an vielen Funktionen hängen',
+        w: [['Der Block ist eine Teilfunktion dieser Funktion; jeder Block hat deshalb genau einen Elternteil', 'Teilfunktionen sind «activity»-Blöcke; nur diese Linien bilden den Baum.'], ['Der Block ist ein Akteur aus der Umgebung, der die Funktion auslöst, zum Beispiel ein Besucher', 'Akteure gehören in den System Context (MS1).'], ['Der Block ist ein Bauteil, das die Funktion später umsetzt, etwa ein Motor oder ein Sensor', 'Bauteile gehören zur Product Architecture.']],
+        erk: 'Zwei Arten von Linien: Zu «activity» heißt „ist Teilfunktion von“, mit genau einem Elternteil (Baum). Zu «Domain block» heißt „arbeitet mit diesem Objekt“, beliebig oft.' },
+      { q: 'An einer Raute im Activity Diagram stehen die Guards [Salat trocken] und [Salat sehr nass]. Was ist das Problem?',
+        a: 'Die Guards decken nicht jeden Fall ab: Ist der Salat nur etwas feucht, geht der Ablauf nicht weiter',
+        w: [['Guards dürfen nur Zahlenwerte enthalten, etwa eine Restfeuchte in Prozent, aber keinen freien Text', 'Guards sind Bedingungen in eckigen Klammern, Text ist erlaubt.'], ['An einer Raute darf es nur einen Ausgang geben, die zweite Bedingung braucht eine eigene Raute', 'Eine Decision hat gerade mehrere Ausgänge, je einen pro Bedingung.'], ['Die Guards überschneiden sich, sodass bei manchem Salat beide Ausgänge gleichzeitig gelten', 'Überschneiden würden sie sich, wenn ein Zustand beide Bedingungen erfüllt. „Trocken“ und „sehr nass“ schließen sich aus; es fehlt der Fall dazwischen.']],
+        erk: 'Die Guards einer Raute müssen zusammen alle Fälle abdecken und dürfen sich nicht überschneiden, sonst hängt der Ablauf oder ist nicht eindeutig. Besser: [trocken genug] und [nicht trocken genug].' },
       { q: 'Welche Fehlerarten sucht man bei der Verifikation einer Functional Architecture?',
         keys: ['Functional Shortfall: eine nötige Funktion fehlt', 'Functional Overlap: redundante Funktionen', 'Input Shortfall: Input, Control oder Mechanism fehlt', 'Output Shortfall: ein Output fehlt oder endet im Nichts'] },
     ],
@@ -8069,7 +8081,7 @@ window.PT = window.PT || {};
         steps: ['Top Level Function', '2nd Level Function', '3rd Level Function', 'Basic (elementary) Function'],
         distr: [['Physical Component', 'Bauteile gehören zur Product Architecture, nicht zur Functional Architecture.']] },
       { q: 'Wie geht man beim Erstellen einer Functional Architecture vor?',
-        steps: ['Top-Level-Funktionen festlegen', 'Jede Top-Level-Funktion bis zur passenden Ebene detaillieren', 'Neben- und Hilfsfunktionen ergänzen', 'Bottom-up prüfen: Inputs und Outputs konsistent, nichts doppelt, nichts übrig'],
+        steps: ['Top-Level-Funktionen festlegen', 'Jede Top-Level-Funktion bis zur passenden Ebene detaillieren', 'Secondary und auxiliary functions ergänzen', 'Bottom-up prüfen: Inputs und Outputs konsistent, nichts doppelt, nichts übrig'],
         distr: [['Bauteile im CAD anordnen', 'Das ist physische Architektur.']] },
       { q: 'Bring die Arbeitsschritte von MPE 2, Teil 1 („Defining the Product Functionality“) in eine sinnvolle Reihenfolge.',
         steps: ['Neutralisierte Problemstellung formulieren', 'Zielfunktion als Black Box darstellen', 'Functional Architecture aufbauen', 'Functional Architecture verifizieren (Shortfalls, Overlaps)', 'Lösungen für die einzelnen Funktionen suchen'],
@@ -8078,15 +8090,63 @@ window.PT = window.PT || {};
   });
 
   PT.mpeZuordnen({
-    id: 'mpe.zuordnen-funktion', block: 'D', kap: 6, title: 'Zuordnen: Neutralisierung, Architekturtypen, Prüfung',
+    id: 'mpe.zuordnen-funktion', block: 'D', kap: 6, title: 'Zuordnen: Neutralisierung, Funktionen, Darstellung, Fehler',
     folien: 'MPE 2, Folien 5–14', freq: 0.45, rezept: 'mpe-funktion',
     sets: [
       { q: 'Ordne jeder Beschreibung den Schritt der neutralisierten Problemstellung zu.', cats: ['Reduce', 'Concentrate', 'Qualify', 'Generalize', 'Neutralize'], n: 4, minCats: 4,
         items: [['Wünsche aus der Requirements List streichen', 0], ['Auf die Funktionen schauen, die für die Mission am wichtigsten sind', 1], ['Feste Zahlen durch einen relativen Bereich ersetzen', 2], ['Zahlen in qualitative Aussagen zurückübersetzen', 2], ['Aussagen mit Eigenschaften ergänzen und zu einer neuen Aussage verbinden', 3], ['Positiv, aktiv und lösungsneutral formulieren', 4], ['„Make it work before you make it nice“', 0]] },
       { q: 'Ordne jede Aussage dem Typ der Functional Architecture zu.', cats: ['Flow-oriented', 'User-oriented', 'Relation-oriented'], n: 4, minCats: 3,
         items: [['Zeigt den Fluss von Material, Energie und Information', 0], ['Stellt die Bedienung durch Nutzer in den Vordergrund', 1], ['Betont nützliche und schädliche Funktionen und ihre Beziehungen', 2], ['Geeignet, wenn viele Features geplant sind', 1], ['Geeignet für Systeme, die etwas herstellen oder umwandeln', 0], ['Beste Wahl für kreative Neulösungen', 2]] },
-      { q: 'Welcher Fehler der Functional Architecture liegt jeweils vor?', cats: ['Functional Shortfall', 'Functional Overlap', 'Input Shortfall', 'Output Shortfall'], n: 4, minCats: 3,
-        items: [['Eine nötige Funktion fehlt, der gewünschte Output kann nicht entstehen', 0], ['Dieselbe Teilfunktion steckt in mehreren Hauptfunktionen', 1], ['Einer Funktion fehlt Input, Control oder Mechanism', 2], ['Einer Funktion fehlt ihr Output', 3], ['Es fehlt eine Rückmeldung (feedback control)', 0], ['Redundante Funktionen liefern unterschiedliche Outputs', 1]] },
+      { q: 'Funktion, Fluss oder Bauteil? Ordne jeden Begriff zu.', cats: ['Funktion (Verb und Objekt)', 'Fluss (Energie, Material, Information)', 'Bauteil (schon eine Lösung)'], n: 4, minCats: 3,
+        tipp: 'Eine Funktion sagt, was getan wird (Verb und Objekt). Ein Fluss ist das, was hinein- oder herausgeht. Ein Bauteil sagt schon, womit es gelöst wird.',
+        items: [['Energie bereitstellen', 0, 'Verb und Objekt: was getan wird, ohne zu sagen womit.'], ['Objekt anheben', 0, 'Verb und Objekt: eine Funktion.'], ['Messwert erfassen', 0, 'Verb und Objekt: eine Funktion.'], ['Elektrischer Strom', 1, 'Fließt ins System (Input Energie), ist also keine Funktion.'], ['Das bewegte Objekt', 1, 'Ein Materialfluss, der umgesetzt wird, keine Funktion.'], ['Messwert', 1, 'Ein Informationsfluss; erst „Messwert erfassen“ ist eine Funktion.'], ['Akku', 2, 'Schon eine Lösung für „Energie speichern“.'], ['Seilwinde', 2, 'Schon eine Lösung für „Objekt anheben“.'], ['Drucksensor', 2, 'Schon eine Lösung für „Messwert erfassen“.']] },
+      { q: 'Salatschleuder, Black Box „Separate water from salad“: Welche Art Funktion ist das?', cats: ['main function', 'auxiliary function', 'secondary function'], n: 4, minCats: 3,
+        tipp: 'Frag „Wozu?“: Führt die Antwort direkt zur Black Box, ist es eine main function, über einen Zwischenschritt eine auxiliary function, gar nicht eine secondary function. (Die Folie definiert nur main functions, die anderen nach Pahl/Beitz.)',
+        items: [['Hold salad', 0, 'Wozu? Damit das Wasser vom Salat getrennt werden kann: direkt die Black Box.'], ['Keep salad inside', 0, 'Wozu? Damit nur das Wasser den Korb verlässt: direkt die Black Box.'], ['Transmit energy', 1, 'Wozu? Damit der Korb sich dreht, und das trennt das Wasser: ein Zwischenschritt.'], ['Enable contact with energy source', 1, 'Wozu? Damit Energie übertragen werden kann: ermöglicht die main function.'], ['Ensure safe stand', 1, 'Wozu? Damit beim Schleudern nichts verrutscht: ermöglicht die main function.'], ['Mix salad', 2, 'Wozu? Für das Dressing: führt nicht zur Black Box, ein Zusatz.'], ['Keep salad fresh', 2, 'Wozu? Damit der Salat länger hält: hat mit dem Trennen nichts zu tun.'], ['Allow for transportation', 2, 'Wozu? Zum Tragen und Verstauen: ein Zusatz.']] },
+      { q: 'Hebebühne in der Werkstatt, Black Box „Fahrzeug in Arbeitshöhe bringen“: Welche Art Funktion ist das?', cats: ['main function', 'auxiliary function', 'secondary function'], n: 4, minCats: 3,
+        tipp: 'Frag „Wozu?“: Führt die Antwort direkt zur Black Box, ist es eine main function, über einen Zwischenschritt eine auxiliary function, gar nicht eine secondary function. (Die Folie definiert nur main functions, die anderen nach Pahl/Beitz.)',
+        items: [['Fahrzeug aufnehmen', 0, 'Wozu? Damit es in Arbeitshöhe gebracht werden kann: direkt die Black Box.'], ['Fahrzeug anheben', 0, 'Wozu? Damit es in Arbeitshöhe kommt: direkt die Black Box.'], ['Fahrzeug in der Höhe halten', 0, 'Wozu? Damit es in Arbeitshöhe bleibt: direkt die Black Box.'], ['Energie bereitstellen', 1, 'Wozu? Damit angehoben werden kann: ermöglicht die main function.'], ['Kraft vergrößern', 1, 'Wozu? Damit die kleine Antriebskraft das Fahrzeug anheben kann: ein Zwischenschritt.'], ['Stand der Bühne sichern', 1, 'Wozu? Damit gefahrlos angehoben werden kann: ermöglicht die main function.'], ['Hubhöhe anzeigen', 2, 'Wozu? Zur Information: Das Anheben klappt auch ohne.'], ['Ablage für Werkzeug bieten', 2, 'Ein Zusatz, der nicht zur Black Box führt.']] },
+      { q: 'Welche Darstellung der Funktionen ist gemeint?', cats: ['Function List', 'Function Hierarchy', 'Function Net'], n: 4, minCats: 3,
+        items: [['Nummerierte Aufzählung aller Funktionen (1, 1.1, 1.1.1), gut nachverfolgbar', 0], ['Vollständig, was das Produkt tun soll, ohne Flüsse und ohne Reihenfolge', 0], ['Baum: Jede Teilfunktion hängt an genau einer übergeordneten Funktion', 1], ['Zeigt, was wozu gehört, als SysML-Diagramm mit Kompositionslinien', 1], ['Zeigt den Ablauf: Reihenfolge, Flüsse und Bedingungen', 2], ['Wird formal als SysML Activity Diagram gezeichnet', 2]] },
+      { q: 'Welcher Fehler steckt jeweils in der Functional Architecture?', cats: ['Functional Shortfall', 'Functional Overlap', 'Input Shortfall', 'Output Shortfall'], n: 4, minCats: 3,
+        items: [['Salatschleuder: Im Ablauf prüft keine Funktion, ob der Salat schon trocken genug ist', 0, 'Es fehlt eine Rückmeldung (insufficient feedback control), also eine nötige Funktion.'], ['Kaffeevollautomat: Kaffee soll herauskommen, aber keine Funktion bringt Wasser und Kaffeepulver zusammen', 0, 'Der gewünschte Output kann nicht entstehen, weil eine Funktion fehlt.'], ['Wäschetrommel: Unter „Feed in laundry“ und unter „Remove laundry“ stehen dieselben drei Teilfunktionen', 1, 'Dieselbe Teilfunktion unter mehreren Hauptfunktionen ist redundant.'], ['Zwei Funktionen „Füllstand messen“ liefern unterschiedliche Werte an dieselbe Steuerung', 1, 'Redundante Funktionen mit unterschiedlichen Outputs.'], ['Feuermelder: „Analyse sensor data“ hat keinen Schwellwert, ab dem ein Feuer gilt', 2, 'Der Funktion fehlt ein Control. Fehlt Input, Control oder Mechanism, ist es ein Input Shortfall.'], ['„Wasser erhitzen“ hat keinen Energie-Input', 2, 'Der Funktion fehlt ein Input.'], ['Die Funktion „Status prüfen“ hat keinen Output', 3, 'Einer Funktion fehlt ihr Output.'], ['„Drehzahl regeln“ ist eingezeichnet, aber nichts verlässt die Funktion', 3, 'Kein Output, also Output Shortfall.']] },
+    ],
+  });
+
+  // Black Box füllen: dieselben Prüffragen an verschiedenen Produkten. Control und Mechanism nach IDEF0 (die Folie zeigt nur die Pfeile).
+  const BB = ['Input', 'Output', 'Control', 'Mechanism', 'kein Pfeil'];
+  const BBQ = ' „Kein Pfeil“ heißt: steht im Kasten (Teil des Produkts) oder bekommt nur das Ergebnis.';
+  PT.mpeZuordnen({
+    id: 'mpe.zuordnen-blackbox', block: 'D', kap: 6, title: 'Black Box füllen: Input, Output, Control, Mechanism',
+    folien: 'MPE 2, Folie 8', freq: 0.5, rezept: 'mpe-funktion',
+    tipp: 'Prüffragen der Reihe nach: Gehört es zum Produkt? Dann steht es im Kasten. Wird es verändert oder verbraucht? Input. Sagt es, ob, wann oder wie? Control. Arbeitet es mit und bleibt unverändert? Mechanism. Bekommt es nur das Ergebnis? Empfänger, kein Pfeil.',
+    sets: [
+      { q: 'Black Box „Detect and report fire“ (Feuermelder im Gebäude): Wohin gehört jedes Element?' + BBQ, cats: BB, n: 5, minCats: 4,
+        items: [['Rauch', 0, 'Wird erfasst und zu einer Meldung verarbeitet (Material).'], ['Wärme', 0, 'Geht in die Funktion ein und wird ausgewertet (Energie).'], ['Elektrische Energie', 0, 'Wird verbraucht (Energie). Die Stromversorgung als Einrichtung wäre Mechanism.'], ['Meldung an die zuständige Stelle', 1, 'Das Ergebnis der Funktion (Information).'], ['Alarmton vor Ort', 1, 'Ein Ergebnis der Funktion (Information).'], ['Schwellwerte für Rauch und Wärme', 2, 'Legen fest, ab wann gemeldet wird, und werden nicht verbraucht.'], ['Alarmierungsplan: wer wann informiert wird', 2, 'Eine Regel von außen, die bestimmt, wie gemeldet wird.'], ['Stromversorgung des Gebäudes', 3, 'Stellt Mittel bereit und bleibt unverändert. Der Strom selbst ist Input.'], ['Wartungspersonal', 3, 'Arbeitet mit und wird dabei nicht verbraucht.'], ['Sensoren des Melders', 4, 'Teil des Produkts: Sie stehen im Kasten. Bauteile sind kein Mechanism.'], ['Temperatur messen', 4, 'Eine Unterfunktion (Verb). Sie gehört eine Ebene tiefer, nicht an den Rand der Black Box.'], ['Feuerwehr', 4, 'Bekommt nur das Ergebnis (Empfänger). In der Black Box steht nur der Output-Pfeil.']] },
+      { q: 'Black Box „Gericht zubereiten“ (Arbeit in einer Restaurantküche): Wohin gehört jedes Element?' + BBQ, cats: BB, n: 5, minCats: 4,
+        items: [['Zutaten', 0, 'Werden verarbeitet und verbraucht (Material).'], ['Gas für den Herd', 0, 'Wird verbraucht (Energie). Der Herd selbst bleibt unverändert.'], ['Fertiges Gericht', 1, 'Das Ergebnis der Funktion (Material).'], ['Rezept', 2, 'Sagt, wie zubereitet wird, und wird nicht verbraucht.'], ['Bestellung des Gastes', 2, 'Sagt, ob und was gekocht wird. Sie wird nicht zum Gericht verarbeitet.'], ['Hygienevorschriften', 2, 'Eine Regel von außen, die die Arbeit begrenzt.'], ['Koch', 3, 'Führt die Arbeit aus und wird dabei nicht verbraucht.'], ['Herd und Töpfe', 3, 'Werkzeuge, mit denen gearbeitet wird; sie bleiben unverändert.'], ['Gast, der isst', 4, 'Bekommt nur das Ergebnis (Empfänger), steht nicht in der Black Box.']] },
+      { q: 'Black Box „Kaffeegetränk zubereiten“ (Kaffeevollautomat im Büro): Wohin gehört jedes Element?' + BBQ, cats: BB, n: 5, minCats: 4,
+        items: [['Kaffeebohnen', 0, 'Werden gemahlen und verbraucht (Material).'], ['Frisches Wasser', 0, 'Wird erhitzt und Teil des Getränks (Material).'], ['Elektrische Energie', 0, 'Wird verbraucht (Energie).'], ['Fertiger Kaffee', 1, 'Das gewünschte Ergebnis (Material).'], ['Kaffeesatz', 1, 'Entsteht nebenbei und verlässt das System, also auch ein Output (Material).'], ['Getränkewahl am Bedienfeld', 2, 'Sagt, ob und welches Getränk zubereitet wird, und wird nicht zu Kaffee verarbeitet.'], ['Hygienevorgaben für Lebensmittelgeräte', 2, 'Eine Regel von außen, die die Funktion begrenzt.'], ['Steckdose im Büro', 3, 'Stellt die Energie bereit und bleibt unverändert. Die Energie selbst ist Input.'], ['Mahlwerk und Pumpe', 4, 'Teil des Produkts: Sie stehen im Kasten.'], ['Person, die den Kaffee trinkt', 4, 'Bekommt nur das Ergebnis (Empfänger). Ihre Getränkewahl ist das Control.']] },
+      { q: 'Black Box „Wäsche reinigen“ (Waschmaschine im Haushalt): Wohin gehört jedes Element?' + BBQ, cats: BB, n: 5, minCats: 4,
+        items: [['Verschmutzte Wäsche', 0, 'Wird verändert, nämlich gereinigt (Material).'], ['Waschmittel', 0, 'Wird verbraucht (Material).'], ['Frischwasser', 0, 'Wird verbraucht und verschmutzt (Material). Der Wasseranschluss selbst ist Mechanism.'], ['Saubere Wäsche', 1, 'Das Ergebnis der Funktion (Material).'], ['Abwasser', 1, 'Verlässt das System als Rest (Material).'], ['Gewähltes Waschprogramm', 2, 'Sagt, wie gewaschen wird (Temperatur, Dauer).'], ['Pflegehinweise auf dem Etikett', 2, 'Eine Vorgabe von außen, die begrenzt, wie gewaschen werden darf.'], ['Wasser- und Abwasseranschluss des Hauses', 3, 'Eine Einrichtung, die Mittel bereitstellt und unverändert bleibt.'], ['Trommel und Laugenpumpe', 4, 'Teil des Produkts: Sie stehen im Kasten.'], ['Wäsche schleudern', 4, 'Eine Unterfunktion (Verb). Sie gehört eine Ebene tiefer.']] },
+      { q: 'Black Box eures Modellkrans (Alter Kran Lüneburg): Wohin gehört jedes Element?' + BBQ, cats: BB, n: 5, minCats: 4,
+        items: [['Startbefehl des Besuchers (Taster gedrückt)', 2, 'Sagt, ob und wann der Kran arbeitet. Der Besucher löst nur aus, er arbeitet nicht mit.'], ['Vorgegebener Bewegungsablauf', 2, 'Legt fest, wie sich der Kran bewegt.'], ['Erscheinungsbild des Vorbilds', 2, 'Eine Vorgabe von außen, die das Ergebnis bestimmt.'], ['Freiräume nach NEM 102/103', 2, 'Eine Begrenzung von außen.'], ['Modul mit Aufbauplattform', 3, 'Trägt den Kran und bleibt unverändert.'], ['Spannungsversorgung des Moduls', 3, 'Stellt die Energie bereit und bleibt unverändert. Die Energie selbst ist Input.'], ['Elektrische Energie', 0, 'Wird verbraucht (Energie).'], ['Objekt am Aufnahmeort', 0, 'Wird umgesetzt, also im Ort verändert (Material).'], ['Objekt am Ablageort', 1, 'Das Ergebnis: das umgesetzte Objekt (Material).'], ['Motor, Seil und Taster', 4, 'Teil des Produkts: Sie stehen im Kasten. Bauteile sind kein Mechanism.'], ['Besucher, der zuschaut', 4, 'Hat etwas vom Ergebnis (Empfänger), steht aber nicht in der Black Box.']] },
+    ],
+  });
+
+  // Activity Diagram (Folie 13): Form und Bedeutung der Elemente. Die Sonderelemente zeigt die Folie nur als Symbol, die Bedeutung ist SysML-Standard.
+  PT.mpeZuordnen({
+    id: 'mpe.zuordnen-activity', block: 'D', kap: 6, title: 'Activity Diagram: Symbole und Bedeutung',
+    folien: 'MPE 2, Folie 13', freq: 0.4, rezept: 'mpe-funktion',
+    tipp: 'Stell dir die Salatschleuder auf der Folie vor: Wo beginnt der Ablauf, was fließt als Objekt, wo wird verzweigt, wo endet er? Die Symbol-Übersicht steht auf der Rezept-Karte.',
+    sets: [
+      { q: 'Welches Element des Activity Diagrams hat diese Form?', cats: ['StartNode', 'Activity', 'Object', 'Decision/MergeNode', 'EndNode', 'FlowFinal'], n: 4, minCats: 4,
+        items: [['Ausgefüllter schwarzer Punkt', 0], ['Rechteck mit abgerundeten Ecken, darin zum Beispiel „Spin Salad“', 1], ['Einfaches Rechteck ohne Rundung, darin zum Beispiel „Salad“', 2], ['Raute', 3], ['Schwarzer Punkt in einem Kreis', 4], ['Kreis mit einem X', 5]] },
+      { q: 'Welches Element des Activity Diagrams ist gemeint?', cats: ['Control Flow', 'Object Flow', 'Decision/MergeNode', 'EndNode', 'FlowFinal'], n: 4, minCats: 3,
+        items: [['Legt nur die Reihenfolge fest: wann die nächste Aktion startet', 0], ['Auf der Folie gestrichelt und mit «controlFlow» beschriftet', 0], ['Gibt ein Objekt (Daten oder Material) von einer Aktion zur nächsten weiter', 1], ['Durchgezogene Linie zwischen Pin und Object', 1], ['Verzweigt je nach Bedingung in eckigen Klammern (Guard)', 2], ['Führt zwei Wege wieder zu einem zusammen', 2], ['Beendet die gesamte Aktivität', 3], ['Beendet nur den einen Zweig, alles andere läuft weiter', 4]] },
+      { q: 'Welches Sonderelement ist gemeint?', cats: ['«SendSignal»', '«AcceptEvent»', 'AcceptTimeEvent', '«controlOperator»', '«valueSpecification»'], n: 4, minCats: 3,
+        tipp: 'Die Folie zeigt nur die Symbole, die Bedeutung ist SysML-Standard. Denk an den Feuermelder: Was schickt er nach außen, worauf wartet er, und was passiert alle paar Sekunden?',
+        items: [['Schickt ein Signal nach außen, zum Beispiel einen Alarm an die Feuerwehr', 0], ['Fünfeck, das wie ein Pfeil nach rechts zeigt', 0], ['Wartet, bis ein Signal von außen eintrifft, zum Beispiel „Reset durch den Betreiber“', 1], ['Rechteck mit einer Kerbe an der linken Seite', 1], ['Wartet, bis eine bestimmte Zeit vergangen ist, zum Beispiel alle 10 s', 2], ['Sanduhr', 2], ['Schaltet andere Aktionen ein oder aus (enable)', 3], ['Liefert einen festen Wert, zum Beispiel einen Schwellwert', 4]] },
     ],
   });
 
@@ -8701,14 +8761,14 @@ window.PT = window.PT || {};
     symbole: [],
     formeln: [],
     schritte: [
-      'Neutralisieren: Reduce (Wünsche streichen) → Concentrate (Kernfunktionen) → Qualify (Zahlen in qualitative Aussagen, relative Bereiche) → Generalize (ergänzen und verbinden) → Neutralize (positiv, aktiv, neutral)',
-      'Black Box: Funktionsname, Systemgrenze, Inputs und Outputs (Energie, Material, Information), dazu Control und Mechanism',
-      'Functional Architecture top-down aufbauen: Top Level → 2nd Level → 3rd Level → Elementarfunktion; Typ wählen: flow-, user- oder relation-oriented',
+      'Neutralisieren: Reduce (Wünsche streichen) → Concentrate (Kernfunktionen) → Qualify (Zahlen in qualitative Aussagen, relative Bereiche) → Generalize (ergänzen und verbinden) → Neutralize (positiv, aktiv, neutral); dabei Ensure Consistency, also nicht so allgemein, dass der Kern verloren geht',
+      'Black Box: Funktionsname (Verb und Objekt), Systemgrenze, Inputs und Outputs (Energie, Material, Information), dazu Control von oben (sagt, ob, wann, wie; wird nicht verbraucht) und Mechanism von unten (das Mittel von außen, wer oder womit; bleibt unverändert)',
+      'Functional Architecture top-down aufbauen: Top Level → 2nd Level → 3rd Level → Elementarfunktion; erst die main functions, dann secondary und auxiliary functions ergänzen; Typ wählen: flow-, user- oder relation-oriented',
       'Bottom-up gegenprüfen und verifizieren: Functional Shortfall, Functional Overlap, Input Shortfall, Output Shortfall',
-      'Dokumentieren: Function List, Function Hierarchy, Function Net, formal als SysML Activity Diagram',
+      'Dokumentieren: Function List (was), Function Hierarchy (was gehört wozu), Function Net (wie läuft es ab), formal als SysML Activity Diagram mit Control Flow (Reihenfolge) und Object Flow (Objekte)',
     ],
     beispiel: 'Eigenes Beispiel: „Entwickle einen Schraubdeckel für eine Flasche“ wird zu „Entwickle eine wiederverschließbare Vorrichtung, die den Inhalt der Flasche dicht einschließt“. Jetzt sind auch Bügelverschluss, Korken oder Klappdeckel möglich.',
-    fehler: ['Qualify und Generalize vertauscht: Qualify übersetzt Zahlen zurück, Generalize ergänzt und verbindet.', 'Neutralisierte Aussage nennt doch eine Lösung (Werkstoff, Bauart).', 'Black Box mit inneren Bauteilen gezeichnet.', 'Functional Architecture mit Bauteilen statt Funktionen (das ist Product Architecture).'],
+    fehler: ['Qualify und Generalize vertauscht: Qualify übersetzt Zahlen zurück, Generalize ergänzt und verbindet.', 'Neutralisierte Aussage nennt doch eine Lösung (Werkstoff, Bauart).', 'Neutralisierte Aussage zu allgemein: Passt auch eine Lösung, die den Auftrag gar nicht erfüllt, ist der Kern verloren.', 'Black Box mit inneren Bauteilen gezeichnet.', 'Mechanism gewählt, weil es „ohne das nicht geht“: Das gilt für jeden Pfeil. Mechanism arbeitet mit und bleibt unverändert.', 'Bauteile des Produkts (Sensor, Motor, Taster) als Mechanism eingetragen: Sie stehen im Kasten.', 'Strom als Funktion oder Mechanism eingetragen: Strom ist ein Fluss (Input), die Stromversorgung ist Mechanism, „Energie bereitstellen“ ist eine Funktion.', 'Functional Architecture mit Bauteilen statt Funktionen (das ist Product Architecture).'],
   });
 
   PT.defineRezept('mpe-loesung', {
@@ -9219,7 +9279,31 @@ window.PT = window.PT || {};
     items.push(ar([180, 190], [180, 124], 'c4'), tx('Mechanism', 186, 182, { fs: 11 }));
     items.push(tx('Input', 12, 140, { fs: 11, c: 'tm' }), tx('Output', 350, 140, { fs: 11, c: 'tm', a: 'e' }));
     PT.bild('mpe-funktion', G.diagram({ w: 360, h: 194, items, alt: 'Black Box mit Input, Output, Control und Mechanism' }),
-      'Black Box: die Zielfunktion mit Energie, Material und Information als Input und Output, dazu Control (steuert) und Mechanism (führt aus). Was innen passiert, bleibt bewusst offen.');
+      'Black Box: die Zielfunktion mit Energie, Material und Information als Input und Output. Control (von oben) sagt, ob, wann und wie; Mechanism (von unten) ist das Mittel von außen und bleibt unverändert. Was innen passiert, bleibt bewusst offen.');
+  }
+
+  // ---------------------------------------------------------------- Activity Diagram: Symbole (eigene Zeichnung nach MPE 2, Folie 13)
+  {
+    const y = (i) => 22 + 34 * i; // Zeilenmitte
+    const lab = (t, x, i) => tx(t, x, y(i) + 4, { fs: 11 });
+    const items = [
+      // links: Knoten
+      { dot: [30, y(0)], r: 7, c: 'dw' }, lab('StartNode', 60, 0),
+      box(10, y(1) - 10, 50, y(1) + 10, null, 'bx'), lab('Activity (Aktion)', 60, 1),
+      Object.assign(box(10, y(2) - 10, 50, y(2) + 10, null, 'bx'), { rx: 0 }), lab('Object', 60, 2),
+      { pg: [[30, y(3) - 11], [43, y(3)], [30, y(3) + 11], [17, y(3)]], c: 'bx' }, lab('Decision/MergeNode', 60, 3),
+      { dot: [30, y(4)], r: 9, c: 'd0' }, { dot: [30, y(4)], r: 5, c: 'dw' }, lab('EndNode', 60, 4),
+      { dot: [30, y(5)], r: 9, c: 'd0' }, ln([24, y(5) - 6], [36, y(5) + 6], 'c4'), ln([24, y(5) + 6], [36, y(5) - 6], 'c4'), lab('FlowFinal', 60, 5),
+      // rechts: Flüsse und Sonderelemente
+      { arr: [[186, y(0)], [226, y(0)]], c: 'c3', s: 6 }, lab('Control Flow', 236, 0),
+      { arr: [[186, y(1)], [226, y(1)]], c: 'c4', s: 6 }, lab('Object Flow', 236, 1),
+      { pg: [[186, y(2) - 10], [214, y(2) - 10], [226, y(2)], [214, y(2) + 10], [186, y(2) + 10]], c: 'bx' }, lab('«SendSignal»', 236, 2),
+      { pg: [[186, y(3) - 10], [226, y(3) - 10], [226, y(3) + 10], [186, y(3) + 10], [198, y(3)]], c: 'bx' }, lab('«AcceptEvent»', 236, 3),
+      { pg: [[194, y(4) - 11], [218, y(4) - 11], [194, y(4) + 11], [218, y(4) + 11]], c: 'bx' }, lab('AcceptTimeEvent', 236, 4),
+      box(186, y(5) - 10, 218, y(5) + 10, null, 'bx'), Object.assign(box(218, y(5) - 5, 226, y(5) + 5, null, 'bx'), { rx: 0 }), lab('Pin (Ein-/Ausgang)', 236, 5),
+    ];
+    PT.bild('mpe-funktion', G.diagram({ w: 360, h: 210, items, alt: 'Symbole des Activity Diagrams: Knoten links, Flüsse und Sonderelemente rechts' }),
+      'Activity Diagram, Symbole (eigene Zeichnung nach MPE 2, Folie 13): Control Flow (gestrichelt) legt nur die Reihenfolge fest, Object Flow (durchgezogen) gibt ein Objekt weiter. EndNode beendet die ganze Aktivität, FlowFinal nur einen Zweig.');
   }
 
   // ---------------------------------------------------------------- Physikalisches Prinzip (Kreis)
